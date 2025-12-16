@@ -1,0 +1,6 @@
+#ScriptAlias /cgi-bin/ "~km/cgi-bin/"
+
+DirectoryIndex index.shtml index.html
+
+AddType text/xml .xml
+AddType text/xml .xsl

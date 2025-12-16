@@ -1,0 +1,5 @@
+AuthUserFile /archive/home/km/settings/.htpasswd
+AuthGroupFile /dev/null
+AuthName PTS
+AuthType Basic
+require valid-user

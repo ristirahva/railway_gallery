@@ -1,0 +1,58 @@
+#!/usr/local/bin/perl
+
+BEGIN {
+   unshift @INC, "/home/km/modules/";
+}
+
+use CGI;
+use IO::File;
+
+use Web::Common;
+
+use DB::Database;
+use DB::Util;
+
+my $webRoot = "/home/km/www/";
+my $descrFile;
+
+my @descr;
+
+my $httpHeader = "Content-type: text/html; charset=koi8-r";
+my $body;
+
+my $co = new CGI;
+
+
+if ($co->param('pic') && $co->param('path')) { 
+   $descrFile = $webRoot . $co->param('path') . '/photos.txt';
+   @descr = getDescription($descrFile, $co->param('pic'));
+   $img = '<img src = "' .  $co->param('path') . '/' . $co->param('pic') . '" / >'; 
+}
+else {
+   $descr[0] = "Нет фотографии";
+   $img = "<h1>There aren't any image!</h1>";
+}
+
+my @envVars = getEnv();
+if (@envVars) {
+   log2DB(@envVars);
+}
+
+my $htmlHeader = "<head>\n" . 
+                 "<link rel='stylesheet' type='text/css' href='/styles/main.css'>\n" . 
+                 "<link rel='stylesheet' type='text/css' href='/styles/gallery.css'>\n" . 
+                 "<title>$descr[0]</title>" . 
+                 "</head>";
+
+$body = "<body>\n<table align='center'><tr><td class='photo'>$img</td></tr>"
+      . "<tr><td style='height:25px;'></td></tr>"
+      . "<tr><td align='center' class='header'>$descr[0]</td></tr>";
+if ($descr[1]) {
+   $body .= "<tr><td align='center' class='date'>Дата съёмки: " . $descr[1] . "</td></tr>";
+}
+$body .= "</table>\n</body>";
+
+print $httpHeader . "\n\n" . '<html>' . $htmlHeader . "\n" . $body . "</html>";
+
+######################
+

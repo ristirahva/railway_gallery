@@ -1,0 +1,138 @@
+body	{
+	background-color: #dddddd;
+	font-family: Arial, sans-serif;
+        font-size: 12px;
+	}
+
+img 	{
+	border-width: 0;
+	}
+
+.container{
+	text-align: center;
+}
+.container_table {
+	width: 850px;
+	text-align: center;
+	}
+
+.list_table {
+	font-family: Times New Roman, serif;
+	font-size: 16px;
+}
+
+.album_group {
+	height: 50px;
+	text-transform: uppercase;
+	text-decoration: underline;
+	font-family: Arial, sans-serif;
+	font-size: 18px;
+	font-weight: bolder;
+}
+
+.album {
+	height: 30px;
+	padding-left: 5px;
+	text-transform: none;
+	font-family: Arial, sans-serif;
+	font-size: 14px;
+}
+
+.preview_container {
+	vertical-align: top;
+}
+
+.preview_table {
+	padding-top: 30px;
+	padding-left: 15px;
+	padding-right: 15px;
+	border-width: 1px;
+	border-color: red;
+	width: 350px;
+	}
+
+.picture_table {
+	padding-top: 30px;
+	padding-left: 15px;
+	padding-right: 15px;
+	vertical-align: bottom;
+	border-width: 1px;
+	border-color: red;
+	}
+
+.picture_table td {
+	padding-top: 15px;
+	padding-bottom: 15px;
+}
+
+.signature_table td {
+	padding: 5px;
+}
+
+.preview {
+	background-color: bbbbbb;
+	width: 200px;
+	}
+
+.subscription {
+	font-size: 14px;
+	font-weight: bold;
+	width: 150px;
+	}
+
+.place  {
+	font-size: 13px;
+        font-weight: bold;
+/*
+	font-style: italic;
+*/
+}
+
+.date {
+	font-size: 12px;
+	font-weight: bold;
+	}
+
+.publication
+	{
+	font-size: 10px;
+	}
+
+.author {
+	font-size: 11px;
+	}
+
+.photo	{
+	padding: 35px;
+	margin: 15px;
+	align: center;
+	valign: middle;
+	background-color: bbbbbb;
+	border-width: 1px;
+	}
+
+.author_full
+	{
+	text-align: center;
+	font-weight: bold;
+	font-size: 13px;
+	font-style: italic;
+	}
+
+.caption
+	{
+	font-size: 13px;
+	font-weight: bold;
+	}
+
+.exif   {
+	font-size: 13px;
+}
+
+.exif td{
+	padding: 4px;
+	}
+
+#search {
+	font-size:14px;
+}

@@ -1,0 +1,110 @@
+body	{
+	background-color: #dddddd;
+	font-family: Arial, sans-serif;
+        font-size: 12px;
+	}
+
+.container{
+	text-align: center;
+}
+.container_table {
+	width: 75%;
+	text-align: center;
+	font-family: Times New Roman, serif
+	font-size: 13px;
+	}
+
+#page_header {
+	width: 100%;
+	text-align: center;
+	font-family: Arial, sans-serif;
+        font-size: 12px;
+        font-weight: normal;
+	}
+
+#page_footer {
+ 	text-align: center;
+	font-family: Arial, sans-serif;
+        font-size: 12px;
+        font-weight: normal;
+	}
+
+
+.menu 	{
+	text-align: left;
+	vertical-align: bottom;
+        letter-spacing: 0.2em;
+	line-height: 2.3em;
+	font-family: "Times New Roman", Times, serif;
+	font-size: 18px;
+	font-weight: bold;
+	}
+
+.menu td {
+	height: 45px;
+	}
+
+.submenu td {
+	height: 25px;
+	}
+
+.submenu  {
+	font-size: 14px;
+        }
+
+.subheader  {
+	font-size: 14px;
+	font-weight: bolder;
+        }
+
+a:link 	{color: #334433}
+
+p	{
+	text-align: justify;
+	font-size: 14px;
+	}
+
+.header	{
+	font-size: 16px;
+	font-weight: bold;
+	text-align: center;
+	margin: 20px;
+	}
+
+.header_main {
+		font-size: 18px;
+		font-weight: bold;
+		text-align: center;
+                margin: 25px;
+		}
+
+.img_caption {
+	text-align: center;
+	font-family: "Times New Roman", Times, serif;
+	font-size: 12px;
+	font-weight: bold;
+}
+
+img	{
+	border-width: 0px;
+	}
+
+ul, ol	{
+	text-align: left;
+	}
+
+.thumb  {
+	text-align: center;
+	}
+
+.photo	{
+	text-align: center;
+	}
+
+.photo td {
+	padding: 10px;
+	text-align: center;
+	font-family: "Times New Roman", Times, serif;
+  	font-size: 14px;
+	font-weight: bold;
+	}

@@ -1,0 +1,85 @@
+#!/usr/local/bin/perl
+
+BEGIN {
+   unshift @INC, "/home/km/modules/";
+}
+
+use CGI;
+use IO::File;
+
+use Web::Common;
+use DB::Database;
+use DB::Util;
+
+my $webRoot = "/home/km/www/";
+
+my $path;
+my $fileDescr;
+
+my $httpHeader = "Content-type: text/html; charset=koi8-r";
+my $body;
+my $content;
+
+my $co = new CGI;
+
+
+if ($co->param('path')) { 
+   $path = $co->param('path');
+   $fileDescr = "$webRoot$path/photos.txt";
+   my $str;
+   if (my $fn = IO::File->new($fileDescr, "r")) { 
+      my @descr;
+      my $previewPic;
+      $content = "<table>\n";
+      my $counter = 0;	
+      my $position = 0;
+      while ($str = <$fn>) {
+         if ($str !~ /\w+/) {
+            next;
+         }
+         $counter ++;
+         @descr = split /\t/, $str;
+         $previewPic = $descr[0]; 
+         $previewPic =~ s/\.m\./.s./;
+         if ( $position == 0) {
+            $content .= "<tr>\n";
+         }
+         $content .= "<td class='picture_table'>\n";
+         $content .= "<table class='preview'>\n";
+         $content .= "<tr><td><a href='/cgi-bin/showPicture?path=$path&pic=" . $descr[0] . "'><img src='$path/$previewPic'></a></td></tr>";
+         $content .= "<tr><td class='subscription'>" . $counter . '. ' . $descr[1] . '</td></tr>';
+         if ($descr[2]) {
+            $content .= "<tr><td class='date'>" . $descr[2] . '</td></tr>';
+         }
+         $content .= "</table>\n";
+         $content .= "</td>\n";
+         if ($position == 2) {
+            $content .= "</tr>\n";
+            $position = 0;
+         }
+         else {
+            $position++;
+         }
+      }
+      $content .= "</table>\n";
+   }
+   else {
+      $content = "Ошибка чтения";
+   }
+}
+else {
+   $content = "Ошибка чтения";
+}
+
+my @envVars = getEnv();
+if (@envVars) {
+   log2DB(@envVars);
+}
+
+my $htmlHeader = "<head>\n<link rel='stylesheet' type='text/css' href='/stylecheet/main.css'>\n<link rel='stylesheet' type='text/css' href='/styles/gallery.css'>\n<title>Просмотр фотографий</title></head>";
+
+$body = "<body>\n$content</body>";
+
+print $httpHeader . "\n\n" . '<html>' . $htmlHeader . "\n" . $body . "</html>";
+
+
